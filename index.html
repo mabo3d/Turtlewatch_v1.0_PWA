@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10171e">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' blob:; manifest-src 'self'; worker-src 'self'; connect-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>Turtlewatch – Entwicklung</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./assets/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/icon-192.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./main.js"></script>
+</head>
+<body>
+  <header class="topbar"><a class="brand" href="#dashboard"><img src="./assets/icon-192.png" alt="" width="42" height="42"><span>Turtlewatch<small>HASHIMOTO</small></span></a><div class="status"><span id="offline" role="status">Offline-Ressourcen werden geprüft</span><button id="lock" hidden>Sperren</button></div></header>
+  <div class="layout">
+    <nav id="nav" aria-label="Hauptnavigation">
+      <a href="#dashboard">Übersicht</a><a href="#vault">Datentresor</a><a href="#modules">Module</a><a href="#settings">Einstellungen</a>
+    </nav>
+    <main id="main">
+      <noscript>Für die lokale Anwendung muss JavaScript aktiviert sein.</noscript>
+      <section id="dashboard" class="view">
+        <div class="heading"><div><p class="eyebrow">Lokale Entwicklungsumgebung</p><h1>Übersicht</h1></div><button data-help="dashboard">Hilfe</button></div>
+        <div class="notice">Entwicklungsversion – ausschließlich synthetische Testdaten. Noch nicht für persönliche Gesundheitsdaten freigegeben.</div>
+        <div class="cards">
+          <article class="card"><h2>Datenschutz</h2><strong id="vault-status">Gesperrt</strong><p>Lokaler Datentresor</p><a class="action" href="#vault">Datentresor öffnen</a></article>
+          <article class="card"><h2>Tagesbefinden</h2><strong>—</strong><p>Noch nicht verfügbar</p></article>
+          <article class="card"><h2>Laborwerte</h2><strong>—</strong><p>Noch nicht verfügbar</p></article>
+        </div>
+        <article class="card"><h2>Verlauf</h2><div class="empty"><p>Es liegen keine bestätigten Beobachtungen vor.</p><span>Die Verlaufsansicht wird in Phase 07 integriert.</span></div></article>
+      </section>
+      <section id="vault" class="view" hidden>
+        <div class="heading"><h1>Datentresor</h1><button data-help="vault">Hilfe</button></div>
+        <div class="notice">Testumgebung. Keine persönlichen Angaben eingeben.</div>
+        <article class="card" id="auth"><h2 id="auth-title">Tresor initialisieren</h2>
+          <form id="auth-form"><label for="passphrase">Test-Passphrase (mindestens 12 Zeichen)</label><input id="passphrase" type="password" minlength="12" required autocomplete="off"><button type="submit" class="primary" id="auth-button">Testtresor anlegen</button></form>
+        </article>
+        <article class="card" id="vault-open" hidden><h2>Synthetischer Funktionstest</h2><p>Ein neutraler Testdatensatz kann gespeichert und als neue Revision gelesen werden.</p><button class="primary" id="save-demo">Testdatensatz speichern</button><button id="read-demo">Datensatz lesen</button><p id="demo-result" role="status"></p></article>
+        <p id="vault-message" role="status" aria-live="polite"></p>
+      </section>
+      <section id="modules" class="view" hidden><div class="heading"><h1>Module</h1><button data-help="modules">Hilfe</button></div><div class="module-list" id="module-list"></div></section>
+      <section id="settings" class="view" hidden><div class="heading"><h1>Einstellungen</h1><button data-help="settings">Hilfe</button></div><article class="card"><h2>Installation</h2><dl><dt>Version</dt><dd>0.1.0-dev.2</dd><dt>Umgebung</dt><dd>Synthetischer Test</dd><dt>Origin</dt><dd id="origin"></dd><dt>Persistenz</dt><dd id="persistent">Noch nicht angefragt</dd></dl><button id="request-persist">Lokalen Speicherschutz anfragen</button><button id="refresh-cache">Ressourcen erneut prüfen</button><p>Die Speicherzusage des Browsers ersetzt keine Datensicherung.</p></article></section>
+    </main>
+  </div>
+  <dialog id="help"><h2 id="help-title">Hilfe</h2><p id="help-text"></p><form method="dialog"><button>Schließen</button></form></dialog>
+</body></html>
