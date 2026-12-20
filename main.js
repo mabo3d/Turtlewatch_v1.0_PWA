@@ -1,16 +1,18 @@
+import {initLab} from './lab/ui.js';
 import {makeTestRecord} from './core/contracts.js';
 import {exists,initialize,unlock} from './core/vault.js';
 const $=id=>document.getElementById(id);
 const modules=['Hauptdashboard','Tagesdokumentation','Befindenserfassung','Symptomverfolgung','Kalender','Dreimonatsverlauf','Medikamente','Supplementierung','Einflussfaktoren','Labor-Datenintegration','Befunderkennung','OCR/PDF','Parameterkatalog','Befundarchiv','Laboranalyse','Physiologische Simulation','Prognose','Prognosearchiv','Ist-Soll-Abweichung','Adaptives Lernen','Datenqualität','Wissensdatenbank','Modellversionierung','Import/Export','Backup/Restore','Einstellungen/Profile','Modulhilfe','PWA/Updates'];
-const help={dashboard:'Die Übersicht zeigt nur tatsächlich verfügbare Daten. Diese Version enthält noch keine Gesundheitsmodule.',vault:'Der Testtresor verwendet eine lokale IndexedDB und authentifizierte Verschlüsselung. Nur neutrale Testdaten. Kein Backup oder Sicherheitsreview – nicht für reale Daten einsetzen.',modules:'Diese Liste zeigt den Entwicklungsstand. Nicht implementierte Module sind keine anklickbaren Funktionen.',settings:'Die PWA speichert nur Programmressourcen im Cache. Installations- und Offline-Freigabe auf iPad stehen aus. Die Datenbank ist an Gerät und Origin gebunden.'};
+const help={lab:'Nur fiktive Dateien. PDF, PNG, JPEG und XLSX werden lokal gelesen. Vorschläge mit dem Original vergleichen. Vormerken speichert nichts; die Vorschau wird beim Verlassen des Vordergrunds gelöscht.',dashboard:'Die Übersicht zeigt nur tatsächlich verfügbare Daten. Diese Version enthält noch keine Gesundheitsmodule.',vault:'Der Testtresor verwendet eine lokale IndexedDB und authentifizierte Verschlüsselung. Nur neutrale Testdaten. Kein Backup oder Sicherheitsreview – nicht für reale Daten einsetzen.',modules:'Diese Liste zeigt den Entwicklungsstand. Nicht implementierte Module sind keine anklickbaren Funktionen.',settings:'Die PWA speichert nur Programmressourcen im Cache. Installations- und Offline-Freigabe auf iPad stehen aus. Die Datenbank ist an Gerät und Origin gebunden.'};
 let session=null,hasVault=false,busy=false,epoch=0,lastActivity=Date.now(),failedAt=0;
 function route(){
-  const target=location.hash.slice(1)||'dashboard';const valid=['dashboard','vault','modules','settings'].includes(target)?target:'dashboard';
+  const target=location.hash.slice(1)||'dashboard';const valid=['dashboard','vault','lab','modules','settings'].includes(target)?target:'dashboard';
   document.querySelectorAll('.view').forEach(el=>el.hidden=el.id!==valid);
   document.querySelectorAll('#nav a').forEach(a=>a.getAttribute('href')==='#'+valid?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
 }
 window.addEventListener('hashchange',route);route();
-for(const name of modules){const el=document.createElement('article'),title=document.createElement('h2'),state=document.createElement('span');title.textContent=name;state.textContent=['Hauptdashboard','Einstellungen/Profile','Modulhilfe','PWA/Updates'].includes(name)?'Grundgerüst · nicht abgenommen':'Geplant';el.append(title,state);$('module-list').append(el);}
+initLab();
+for(const name of modules){const el=document.createElement('article'),title=document.createElement('h2'),state=document.createElement('span');title.textContent=name;state.textContent=['Hauptdashboard','Einstellungen/Profile','Modulhilfe','PWA/Updates','Labor-Datenintegration','Befunderkennung','OCR/PDF'].includes(name)?'Grundgerüst · nicht abgenommen':'Geplant';el.append(title,state);$('module-list').append(el);}
 document.querySelectorAll('[data-help]').forEach(b=>b.onclick=()=>{$('help-text').textContent=help[b.dataset.help];if(!$('help').open)$('help').showModal();});
 function renderAuth(){
   $('auth').hidden=!!session;$('vault-open').hidden=!session;$('lock').hidden=!session;$('vault-status').textContent=session?'Testtresor geöffnet':'Gesperrt';

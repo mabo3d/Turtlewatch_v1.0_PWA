@@ -1,6 +1,7 @@
-const CACHE = 'turtlewatch-shell-0.1.0-dev.2';
-const ASSETS = ['./','./sw.js','./index.html','./style.css','./main.js','./manifest.webmanifest','./core/contracts.js','./core/vault.js','./core/crypto.js','./assets/icon-192.png','./assets/icon-512.png'];
-const URLS = ASSETS.map(x=>new URL(x,self.registration.scope).href);
+importScripts('./vendor-assets.js');
+const CACHE = 'turtlewatch-shell-0.1.0-dev.4';
+const ASSETS = ['./','./sw.js','./index.html','./style.css','./main.js','./manifest.webmanifest','./core/contracts.js','./core/vault.js','./core/crypto.js','./core/repository-contracts.js','./core/repository-crypto.js','./core/repository.js','./lab/recognition.js','./lab/xlsx.js','./lab/adapters.js','./lab/ui.js','./vendor-assets.js','./assets/icon-192.png','./assets/icon-512.png'];
+const URLS = [...ASSETS,...self.TW_VENDOR_ASSETS].map(x=>new URL(x,self.registration.scope).href);
 self.addEventListener('install', event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
   await cache.addAll(URLS.map(url=>new Request(url,{cache:'reload'})));

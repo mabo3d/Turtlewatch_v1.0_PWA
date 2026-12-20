@@ -1,7 +1,7 @@
 // Initial envelope. Domain-specific records follow in their allocated AP.
 export const SCHEMA_VERSION = 1;
 export const ENVIRONMENT = 'synthetic';
-export const APP_VERSION = '0.1.0-dev.2';
+export const APP_VERSION = '0.1.0-dev.4';
 export function makeTestRecord(payload, previous = null) {
   if (typeof payload !== 'string' || payload.length > 200) throw Error('Ungültiger Testwert');
   if (previous && (previous.environment !== ENVIRONMENT || previous.kind !== 'SyntheticProbe')) throw Error('Falscher Datenbereich');

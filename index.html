@@ -18,7 +18,7 @@
   <header class="topbar"><a class="brand" href="#dashboard"><img src="./assets/icon-192.png" alt="" width="42" height="42"><span>Turtlewatch<small>HASHIMOTO</small></span></a><div class="status"><span id="offline" role="status">Offline-Ressourcen werden geprüft</span><button id="lock" hidden>Sperren</button></div></header>
   <div class="layout">
     <nav id="nav" aria-label="Hauptnavigation">
-      <a href="#dashboard">Übersicht</a><a href="#vault">Datentresor</a><a href="#modules">Module</a><a href="#settings">Einstellungen</a>
+      <a href="#dashboard">Übersicht</a><a href="#vault">Datentresor</a><a href="#lab">Laborimport</a><a href="#modules">Module</a><a href="#settings">Einstellungen</a>
     </nav>
     <main id="main">
       <noscript>Für die lokale Anwendung muss JavaScript aktiviert sein.</noscript>
@@ -41,8 +41,24 @@
         <article class="card" id="vault-open" hidden><h2>Synthetischer Funktionstest</h2><p>Ein neutraler Testdatensatz kann gespeichert und als neue Revision gelesen werden.</p><button class="primary" id="save-demo">Testdatensatz speichern</button><button id="read-demo">Datensatz lesen</button><p id="demo-result" role="status"></p></article>
         <p id="vault-message" role="status" aria-live="polite"></p>
       </section>
+      <section id="lab" class="view" hidden>
+        <div class="heading"><h1>Laborimport</h1><button data-help="lab">Hilfe</button></div>
+        <div class="notice">Nur vollständig fiktive Befunde. Die Vorschau bleibt im Arbeitsspeicher; es erfolgt keine Speicherung von Laborwerten.</div>
+        <article class="card"><h2>Datei lokal erkennen</h2>
+          <label for="lab-file">PDF, Foto/Scan (PNG/JPEG) oder Excel (.xlsx), max. 15 MiB</label>
+          <input id="lab-file" type="file" accept=".pdf,.png,.jpg,.jpeg,.xlsx">
+          <label class="lab-check"><input id="lab-fiction" type="checkbox"> Ausschließlich fiktives Testdokument</label>
+          <label class="lab-check"><input id="lab-force-ocr" type="checkbox"> PDF bei Bedarf vollständig per OCR lesen</label>
+          <button type="button" class="primary" id="lab-start">Erkennung starten</button>
+          <button type="button" id="lab-cancel" disabled>Abbrechen</button><button type="button" id="lab-clear">Vorschau löschen</button>
+          <progress id="lab-progress" max="100" value="0"></progress><p id="lab-status" role="status" aria-live="polite"></p>
+          <ul id="lab-warnings"></ul>
+        </article>
+        <div id="lab-results" class="lab-results"></div>
+        <details class="card"><summary>Erkannte Rohdaten / Text</summary><pre id="lab-raw"></pre></details>
+      </section>
       <section id="modules" class="view" hidden><div class="heading"><h1>Module</h1><button data-help="modules">Hilfe</button></div><div class="module-list" id="module-list"></div></section>
-      <section id="settings" class="view" hidden><div class="heading"><h1>Einstellungen</h1><button data-help="settings">Hilfe</button></div><article class="card"><h2>Installation</h2><dl><dt>Version</dt><dd>0.1.0-dev.2</dd><dt>Umgebung</dt><dd>Synthetischer Test</dd><dt>Origin</dt><dd id="origin"></dd><dt>Persistenz</dt><dd id="persistent">Noch nicht angefragt</dd></dl><button id="request-persist">Lokalen Speicherschutz anfragen</button><button id="refresh-cache">Ressourcen erneut prüfen</button><p>Die Speicherzusage des Browsers ersetzt keine Datensicherung.</p></article></section>
+      <section id="settings" class="view" hidden><div class="heading"><h1>Einstellungen</h1><button data-help="settings">Hilfe</button></div><article class="card"><h2>Installation</h2><dl><dt>Version</dt><dd>0.1.0-dev.4</dd><dt>Umgebung</dt><dd>Synthetischer Test</dd><dt>Origin</dt><dd id="origin"></dd><dt>Persistenz</dt><dd id="persistent">Noch nicht angefragt</dd></dl><button id="request-persist">Lokalen Speicherschutz anfragen</button><button id="refresh-cache">Ressourcen erneut prüfen</button><p>Die Speicherzusage des Browsers ersetzt keine Datensicherung.</p></article></section>
     </main>
   </div>
   <dialog id="help"><h2 id="help-title">Hilfe</h2><p id="help-text"></p><form method="dialog"><button>Schließen</button></form></dialog>

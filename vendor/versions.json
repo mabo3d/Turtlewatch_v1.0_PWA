@@ -1,0 +1,26 @@
+{
+  "pdfjs-dist": {
+    "version": "6.5.438",
+    "license": "Apache-2.0"
+  },
+  "tesseract.js": {
+    "version": "7.0.0",
+    "license": "Apache-2.0"
+  },
+  "tesseract.js-core": {
+    "version": "7.0.0",
+    "license": "Apache-2.0"
+  },
+  "@tesseract.js-data/deu": {
+    "version": "1.0.0",
+    "license": "MIT"
+  },
+  "@tesseract.js-data/eng": {
+    "version": "1.0.0",
+    "license": "MIT"
+  },
+  "fflate": {
+    "version": "0.8.4",
+    "license": "MIT"
+  }
+}

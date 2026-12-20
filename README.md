@@ -1,3 +1,5 @@
-# Turtlewatch_v1.0_PWA
+# Turtlewatch Hashimoto – Test-PWA 0.1.0-dev.4
 
-Öffentliche Test-PWA (0.1.0-dev.2): ausschließlich statische Programmdateien. Nur vollständig fiktive Testdaten; keine echten persönlichen oder medizinischen Daten eingeben. Keine medizinische Nutzung, keine Produktivfreigabe. Der derzeitige Funktionsumfang umfasst die App-Shell und einen synthetischen Testtresor. Gesundheitsmodule und produktionsreife Sicherung/Wiederherstellung fehlen.
+Nur vollständig fiktive Testdokumente verwenden. Lokale OCR (Deutsch/Englisch), PDF- und XLSX-Erkennung mit flüchtiger Prüfansicht, ohne Übernahme in den Laborbestand. Keine Produktivfreigabe für echte Gesundheitsdaten.
+
+Drittanbieterhinweise: `vendor/licenses/` und `vendor/versions.json`.
